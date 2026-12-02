@@ -317,8 +317,8 @@ GET /api/v1/asset/records
 |-----------|------|----------|-------------|
 | currency | string | No | Currency name; queries all if omitted, max length 60 |
 | type | string | No | Transaction type (`DEPOSIT` / `WITHDRAW`); queries all if omitted, max length 30 |
-| startTime | integer | No | Start time (millisecond timestamp) |
-| endTime | integer | No | End time (millisecond timestamp) |
+| start_time | integer | No | Start time (millisecond timestamp) |
+| end_time | integer | No | End time (millisecond timestamp) |
 
 **Response Example:**
 
