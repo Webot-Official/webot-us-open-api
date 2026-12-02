@@ -2,7 +2,7 @@
 
 HTTP API reference for institutional service providers (`/api/v2/institution/*`). An institution uses **its own API Key (an RSA or Ed25519 key pair)** to onboard and operate the sub-accounts (`userId`) bound to it — fiat deposit/withdrawal, stablecoin conversion, on-chain assets, and trading-account balances.
 
-> This is the **v2** institution reference. Unlike v1 ([webot-institution-openapi.md](./webot-institution-openapi.md)), v2 uses **public-key signature authentication** (RSA or Ed25519) and identifies the target sub-account by **`userId`** (a UUID) rather than `uid`. Authentication is documented in full below — v2 does **not** share the v1 authentication section.
+> This is the **v2** institution reference. Unlike v1, v2 uses **public-key signature authentication** (RSA or Ed25519) and identifies the target sub-account by **`userId`** (a UUID) rather than `uid`. Authentication is documented in full below — v2 does **not** share the v1 authentication section.
 
 ## End-to-End Flow
 
