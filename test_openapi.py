@@ -11,9 +11,6 @@ import os
 import sys
 import time
 import requests
-import urllib3
-
-urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 BASE_URL = os.getenv("BASE_URL", "https://api.webot.com")
 API_KEY = os.getenv("API_KEY", "")
@@ -73,7 +70,7 @@ def signed_get(path: str, extra_params: dict = None) -> dict:
         "PIONEX-KEY": API_KEY,
         "PIONEX-SIGNATURE": sig,
     }
-    resp = requests.get(f"{BASE_URL}{path}", params=params, headers=headers, verify=False)
+    resp = requests.get(f"{BASE_URL}{path}", params=params, headers=headers)
     return resp.status_code, resp.json()
 
 
@@ -88,7 +85,7 @@ def signed_post(path: str, body: dict, extra_params: dict = None) -> dict:
         "PIONEX-SIGNATURE": sig,
         "Content-Type": "application/json",
     }
-    resp = requests.post(f"{BASE_URL}{path}", params=params, headers=headers, data=body_str, verify=False)
+    resp = requests.post(f"{BASE_URL}{path}", params=params, headers=headers, data=body_str)
     return resp.status_code, resp.json()
 
 
@@ -103,7 +100,7 @@ def signed_delete(path: str, body: dict, extra_params: dict = None) -> dict:
         "PIONEX-SIGNATURE": sig,
         "Content-Type": "application/json",
     }
-    resp = requests.delete(f"{BASE_URL}{path}", params=params, headers=headers, data=body_str, verify=False)
+    resp = requests.delete(f"{BASE_URL}{path}", params=params, headers=headers, data=body_str)
     return resp.status_code, resp.json()
 
 
@@ -146,31 +143,31 @@ def print_result(name: str, status: int, data: dict):
 
 def test_symbols():
     """GET /api/v1/common/symbols"""
-    resp = requests.get(f"{BASE_URL}/api/v1/common/symbols", verify=False)
+    resp = requests.get(f"{BASE_URL}/api/v1/common/symbols")
     print_result("Get All Symbols", resp.status_code, resp.json())
 
-    resp = requests.get(f"{BASE_URL}/api/v1/common/symbols", params={"symbols": "BTC_USDT"}, verify=False)
+    resp = requests.get(f"{BASE_URL}/api/v1/common/symbols", params={"symbols": "BTC_USDT"})
     print_result("Get BTC_USDT Symbol", resp.status_code, resp.json())
 
 
 def test_trades():
     """GET /api/v1/market/trades"""
-    resp = requests.get(f"{BASE_URL}/api/v1/market/trades", params={"symbol": "BTC_USDT", "limit": 10}, verify=False)
+    resp = requests.get(f"{BASE_URL}/api/v1/market/trades", params={"symbol": "BTC_USDT", "limit": 10})
     print_result("Get Recent Trades (BTC_USDT, limit=10)", resp.status_code, resp.json())
 
 
 def test_depth():
     """GET /api/v1/market/depth"""
-    resp = requests.get(f"{BASE_URL}/api/v1/market/depth", params={"symbol": "BTC_USDT", "limit": 5}, verify=False)
+    resp = requests.get(f"{BASE_URL}/api/v1/market/depth", params={"symbol": "BTC_USDT", "limit": 5})
     print_result("Get Depth (BTC_USDT, limit=5)", resp.status_code, resp.json())
 
 
 def test_tickers():
     """GET /api/v1/market/tickers"""
-    resp = requests.get(f"{BASE_URL}/api/v1/market/tickers", params={"symbol": "BTC_USDT"}, verify=False)
+    resp = requests.get(f"{BASE_URL}/api/v1/market/tickers", params={"symbol": "BTC_USDT"})
     print_result("Get Ticker (BTC_USDT)", resp.status_code, resp.json())
 
-    resp = requests.get(f"{BASE_URL}/api/v1/market/tickers", verify=False)
+    resp = requests.get(f"{BASE_URL}/api/v1/market/tickers")
     print_result("Get All Tickers", resp.status_code, resp.json())
 
 
@@ -180,7 +177,7 @@ def test_klines():
         "symbol": "BTC_USDT",
         "interval": "1D",
         "limit": 5,
-    }, verify=False)
+    })
     print_result("Get Klines (BTC_USDT, 1D, limit=5)", resp.status_code, resp.json())
 
 
