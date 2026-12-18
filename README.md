@@ -5,7 +5,6 @@ Official API documentation for the Webot US cryptocurrency exchange.
 ## Documentation
 
 - [webot-openapi.md](./webot-openapi.md) — Full API reference covering public market data, private trading, and account balances endpoints.
-- [webot-fiat-openapi.md](./webot-fiat-openapi.md) — Fiat Open API reference covering fiat deposit/withdrawal and stablecoin conversion (`/api/v1/fiat/*`).
 - [webot-wallet-openapi.md](./webot-wallet-openapi.md) — Wallet Open API reference covering crypto asset deposit/withdrawal (`/api/v1/asset/*`).
 - [webot-institution-openapi-v2.md](./webot-institution-openapi-v2.md) — Institution Open API reference (v2) with public-key (RSA / Ed25519) signature auth and `userId`-based sub-accounts (`/api/v2/institution/*`).
 
@@ -43,20 +42,6 @@ Official API documentation for the Webot US cryptocurrency exchange.
 | `DELETE /api/v1/trade/allOrders` | Cancel all orders |
 | `GET /api/v1/trade/fills` | Get trade fills |
 | `GET /api/v1/trade/fillsByOrderId` | Get fills by order ID |
-
-### Fiat Endpoints
-
-See [webot-fiat-openapi.md](./webot-fiat-openapi.md) for full details.
-
-| Endpoint | Description |
-|----------|-------------|
-| `POST /api/v1/fiat/fvb/withdraw/create` | Create fiat withdrawal |
-| `GET /api/v1/fiat/banks/list` | List payout banks |
-| `GET /api/v1/fiat/common/getWithdraws` | Query withdrawal records |
-| `GET /api/v1/fiat/deposit/getVirtualAccount` | Get deposit virtual account |
-| `GET /api/v1/fiat/common/getDeposits` | Query deposit records |
-| `POST /api/v1/fiat/convert/create` | Create stablecoin conversion |
-| `GET /api/v1/fiat/convert/record` | Query conversion result |
 
 ### Wallet Endpoints
 

@@ -4,7 +4,6 @@ This is the main Webot US Open API reference. It covers general information, aut
 
 **Additional API references** (they share the [General Information](#general-information) and [Authentication](#authentication) sections below):
 
-- [Fiat Open API](./webot-fiat-openapi.md) — fiat deposit/withdrawal and stablecoin conversion (`/api/v1/fiat/*`).
 - [Wallet Open API](./webot-wallet-openapi.md) — crypto asset deposit/withdrawal (`/api/v1/asset/*`).
 
 ## General Information
