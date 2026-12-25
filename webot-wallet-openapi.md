@@ -24,7 +24,7 @@ Base URL (`https://api.webot.com`), HTTPS, JSON format, camelCase fields, the su
 
 ## Authentication
 
-All Webot US APIs share the same authentication (API Key + HMAC SHA256 signature, `PIONEX-KEY` / `PIONEX-SIGNATURE` headers, and the `timestamp` query parameter). See the [Authentication](./webot-openapi.md#authentication) section of the main reference for the full signature construction steps. Public endpoints (marked below) do not require signing.
+All Webot US APIs share the same authentication (API Key + HMAC SHA256 signature, `WEBOT-KEY` / `WEBOT-SIGNATURE` headers, and the `timestamp` query parameter). See the [Authentication](./webot-openapi.md#authentication) section of the main reference for the full signature construction steps. Public endpoints (marked below) do not require signing.
 
 ---
 

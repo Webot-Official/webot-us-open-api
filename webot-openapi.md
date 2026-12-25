@@ -25,7 +25,7 @@ This is the main Webot US Open API reference. It covers general information, aut
 - **GET requests:** Parameters are passed in the query string.
 - **POST/DELETE requests:** Parameters are passed in the request body as JSON (`application/json`).
 - Private requests require the `timestamp` query parameter (millisecond Unix timestamp, valid within +/- 20 seconds).
-- Private requests require `PIONEX-KEY` and `PIONEX-SIGNATURE` headers.
+- Private requests require `WEBOT-KEY` and `WEBOT-SIGNATURE` headers.
 
 ### Response Format
 
@@ -67,8 +67,8 @@ Private endpoints (Account, Trade) require HMAC SHA256 signature authentication.
 
 | Header | Description |
 |--------|-------------|
-| `PIONEX-KEY` | Your API Key |
-| `PIONEX-SIGNATURE` | HMAC SHA256 hex signature |
+| `WEBOT-KEY` | Your API Key |
+| `WEBOT-SIGNATURE` | HMAC SHA256 hex signature |
 
 ### Required Query Parameter
 
